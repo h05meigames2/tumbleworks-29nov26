@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — 2D Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">⬢</span><h1>TUMBLEWORKS</h1><span class="tag">2D physics sandbox</span></div>
+    <div id="hud">
+      <span class="stat">Score <b id="score">0</b></span>
+      <span class="stat">Targets <b id="targets">0/6</b></span>
+      <span class="stat">Parts <b id="parts">0</b></span>
+      <span class="stat">Time <b id="clock">0:00</b></span>
+    </div>
+  </header>
+
+  <div id="toolbar" role="toolbar" aria-label="Build tools">
+    <div class="group" id="tools">
+      <button data-tool="box" class="tool active" title="Spawn a wooden box (B)">▣ Box <kbd>B</kbd></button>
+      <button data-tool="ball" class="tool" title="Spawn a steel ball (V)">● Ball <kbd>V</kbd></button>
+      <button data-tool="plank" class="tool" title="Spawn a plank (P)">▬ Plank <kbd>P</kbd></button>
+      <button data-tool="rope" class="tool" title="Spawn a rope with two balls (R)">〰 Rope <kbd>R</kbd></button>
+      <button data-tool="bomb" class="tool" title="Spawn a heavy wrecking ball (X)">✹ Wrecker <kbd>X</kbd></button>
+      <button data-tool="erase" class="tool" title="Erase parts (E)">⌫ Erase <kbd>E</kbd></button>
+      <button data-tool="grab" class="tool" title="Grab and throw parts (G)">✋ Grab <kbd>G</kbd></button>
+    </div>
+    <div class="group sliders">
+      <label>Gravity <input id="gravity" type="range" min="0" max="2400" value="980" step="20"><span id="gravityVal">980</span></label>
+      <label>Wind <input id="wind" type="range" min="-400" max="400" value="0" step="10"><span id="windVal">0</span></label>
+    </div>
+    <div class="group">
+      <button id="btnDemo" class="action" title="Auto-build a demo tower">▶ Demo build</button>
+      <button id="btnChallenge" class="action" title="Load the Topple challenge">★ Challenge</button>
+      <button id="btnPause" class="action" title="Pause / resume (Space)">⏸ Pause</button>
+      <button id="btnReset" class="action" title="Clear the yard (C)">↺ Reset</button>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <canvas id="game" width="1280" height="640"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="goalCard">
+      <h2>★ TOPPLE CHALLENGE</h2>
+      <p>Build a tower or a bridge, then knock <b>all 6 star blocks</b> off the blue platform.
+      Fewer parts &amp; faster = more points. The flag waves when every star is down!</p>
+      <p class="hint">Click to place · Drag a part to throw it · <b>Space</b> pause · <b>C</b> reset · <b>1–7</b> tools</p>
+    </div>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status">Ready — pick a tool, click the yard to build.</span>
+    <span id="result"></span>
+  </footer>
+</div>
+<script src="physics.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
